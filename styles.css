@@ -1,0 +1,483 @@
+/* ==================== RUANG NALAR & AI MASUK PTN — STYLES.CSS ==================== */
+/* Palet Eco-Green & Warm Paper (Terang) + Dark Forest & Slate (Gelap) */
+
+:root {
+  --bg-page: #647D61;
+  --bg-paper: #FAF9F6;
+  --bg-card: #FFFFFF;
+  --bg-sage-soft: #ECF2E6;
+  --bg-sage-pill: #A3B88C;
+  --text-ink: #1C1917;
+  --text-muted: #57534E;
+  --forest-dark: #1B4332;
+  --forest-main: #3E6B42;
+  --forest-light: #4A7C59;
+  --accent-flame: #FF9600;
+  --accent-flame-bg: #FFF3D6;
+  --border-warm: #E2E8DD;
+  --shadow-soft: 0 20px 44px -12px rgba(18, 42, 26, 0.28);
+}
+
+html.dark,
+body.dark-mode {
+  --bg-page: #0B1310;
+  --bg-paper: #0F1915;
+  --bg-card: #16241E;
+  --bg-sage-soft: #13201A;
+  --bg-sage-pill: #1E352B;
+  --text-ink: #F1F5F2;
+  --text-muted: #94A39B;
+  --forest-dark: #34D399;
+  --forest-main: #2A6F4E;
+  --forest-light: #3B8A63;
+  --accent-flame: #FFA928;
+  --accent-flame-bg: rgba(255, 150, 0, 0.15);
+  --border-warm: #24382F;
+  --shadow-soft: 0 16px 36px -8px rgba(0, 0, 0, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-editorial {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+/* ==================== TRANSISI VIEW & ANIMASI ==================== */
+.view-panel {
+  animation: fadeSlideIn 0.28s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== ECO-GREEN LANDING PAGE STYLING ==================== */
+.eco-outer-frame {
+  background-color: var(--bg-page);
+  background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+}
+
+.eco-hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #163020 0%, #2D5A3C 48%, #5F7A52 100%);
+}
+
+.eco-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 30, 18, 0.82) 0%,
+    rgba(22, 46, 28, 0.56) 46%,
+    rgba(253, 224, 140, 0.08) 100%
+  );
+}
+
+.eco-sunburst {
+  background: radial-gradient(
+    circle at 48% 16%,
+    rgba(255, 249, 210, 0.85) 0%,
+    rgba(253, 216, 118, 0.36) 26%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.eco-search-pill-bar {
+  background-color: var(--bg-sage-pill);
+  box-shadow: 0 16px 34px -8px rgba(20, 48, 28, 0.28);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+html.dark .eco-search-pill-bar,
+body.dark-mode .eco-search-pill-bar {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 34px -8px rgba(0, 0, 0, 0.65);
+}
+
+.eco-pill-btn {
+  background-color: #3E6B42;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.eco-pill-btn:hover {
+  background-color: #2E5432;
+  transform: translateY(-1px);
+}
+
+.eco-showcase-section {
+  background-color: var(--bg-sage-soft);
+}
+
+.eco-framed-photo {
+  background: #FFFFFF;
+  padding: 0.7rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 14px 32px -8px rgba(27, 67, 50, 0.18);
+  border: 1px solid #E4EAE0;
+}
+
+/* ==================== DUOLINGO STREAK BADGE & POPOVER ==================== */
+.streak-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: linear-gradient(135deg, #FFF3D6 0%, #FFE4A8 100%);
+  color: #D97706;
+  border: 1.5px solid #FCD34D;
+  box-shadow: 0 2px 8px rgba(255, 150, 0, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.streak-badge-pill:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(255, 150, 0, 0.28);
+}
+
+.streak-badge-pill.streak-active {
+  background: linear-gradient(135deg, #FFF0C2 0%, #FFD580 100%);
+  color: #B45309;
+  border-color: #F59E0B;
+}
+
+html.dark .streak-badge-pill,
+body.dark-mode .streak-badge-pill {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(217, 119, 6, 0.32) 100%);
+  color: #FBBF24;
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.streak-flame-icon {
+  display: inline-block;
+  font-size: 1.05rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(234, 88, 12, 0.35));
+  animation: flamePulse 2.2s infinite ease-in-out;
+}
+
+@keyframes flamePulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(-3deg);
+  }
+}
+
+.streak-day-circle {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.streak-day-circle.done {
+  background: linear-gradient(135deg, #FF9600 0%, #EA580C 100%);
+  color: #FFFFFF;
+  box-shadow: 0 3px 8px rgba(234, 88, 12, 0.35);
+}
+
+.streak-day-circle.today-pending {
+  border: 2px dashed #F59E0B;
+  color: #D97706;
+  background-color: rgba(254, 243, 199, 0.4);
+}
+
+.streak-day-circle.future {
+  background-color: #F5F5F4;
+  color: #A8A29E;
+  border: 1px solid #E7E5E4;
+}
+
+html.dark .streak-day-circle.future,
+body.dark-mode .streak-day-circle.future {
+  background-color: #1E2E26;
+  color: #6B7F75;
+  border-color: #2B4237;
+}
+
+/* ==================== GOOGLE LOGIN & RECAPTCHA WIDGET ==================== */
+.recaptcha-container {
+  background-color: #F9F9F9;
+  border: 1px solid #D3D3D3;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  user-select: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.recaptcha-container.verified {
+  border-color: #3A6B48;
+  background-color: #F2F8F4;
+}
+
+html.dark .recaptcha-container,
+body.dark-mode .recaptcha-container {
+  background-color: #1A2B23;
+  border-color: #2D463B;
+}
+
+html.dark .recaptcha-container.verified,
+body.dark-mode .recaptcha-container.verified {
+  border-color: #34D399;
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+.recaptcha-checkbox-box {
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 2px solid #C1C1C1;
+  border-radius: 0.25rem;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.recaptcha-checkbox-box:hover {
+  border-color: #4A7C59;
+}
+
+.recaptcha-checkbox-box.checking {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.recaptcha-checkbox-box.checked {
+  border-color: #2E7D32;
+  background-color: #2E7D32;
+  color: #FFFFFF;
+}
+
+.recaptcha-spinner {
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 2.5px solid #CBD5E1;
+  border-top-color: #2563EB;
+  border-radius: 9999px;
+  animation: spinRecaptcha 0.7s linear infinite;
+}
+
+@keyframes spinRecaptcha {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.google-gis-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.8rem 1.25rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  background-color: #FFFFFF;
+  color: #1F2937;
+  border: 1.5px solid #D1D5DB;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.google-gis-btn:hover:not(:disabled) {
+  background-color: #F8FAFC;
+  border-color: #9CA3AF;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.google-gis-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+html.dark .google-gis-btn,
+body.dark-mode .google-gis-btn {
+  background-color: #1F3229;
+  color: #F3F4F6;
+  border-color: #334E41;
+}
+
+html.dark .google-gis-btn:hover:not(:disabled),
+body.dark-mode .google-gis-btn:hover:not(:disabled) {
+  background-color: #273F34;
+  border-color: #466957;
+}
+
+/* ==================== COMPREHENSIVE DARK MODE OVERRIDES ==================== */
+html.dark body,
+body.dark-mode {
+  background-color: #0E1713 !important;
+  color: #ECF3EF !important;
+}
+
+html.dark .bg-paper,
+body.dark-mode .bg-paper {
+  background-color: #0E1713 !important;
+}
+
+html.dark .bg-paper\/95,
+body.dark-mode .bg-paper\/95 {
+  background-color: rgba(14, 23, 19, 0.94) !important;
+}
+
+html.dark .bg-white,
+body.dark-mode .bg-white,
+html.dark .bg-white\/95,
+body.dark-mode .bg-white\/95 {
+  background-color: #16241E !important;
+  color: #ECF3EF !important;
+}
+
+html.dark .bg-stone-50,
+body.dark-mode .bg-stone-50,
+html.dark .bg-stone-100,
+body.dark-mode .bg-stone-100,
+html.dark .bg-\[\#EEF3EB\],
+body.dark-mode .bg-\[\#EEF3EB\],
+html.dark .bg-\[\#F3F6F1\],
+body.dark-mode .bg-\[\#F3F6F1\] {
+  background-color: #121E19 !important;
+}
+
+html.dark .bg-stone-200,
+body.dark-mode .bg-stone-200 {
+  background-color: #23382E !important;
+}
+
+html.dark .text-ink,
+body.dark-mode .text-ink,
+html.dark .text-stone-800,
+body.dark-mode .text-stone-800,
+html.dark .text-stone-900,
+body.dark-mode .text-stone-900 {
+  color: #F0F7F3 !important;
+}
+
+html.dark .text-ink\/90,
+body.dark-mode .text-ink\/90,
+html.dark .text-ink\/85,
+body.dark-mode .text-ink\/85 {
+  color: #D9E6DF !important;
+}
+
+html.dark .text-muted,
+body.dark-mode .text-muted,
+html.dark .text-stone-500,
+body.dark-mode .text-stone-500,
+html.dark .text-stone-600,
+body.dark-mode .text-stone-600 {
+  color: #9BB0A5 !important;
+}
+
+html.dark .text-forest,
+body.dark-mode .text-forest {
+  color: #4ADE80 !important;
+}
+
+html.dark .bg-forest\/10,
+body.dark-mode .bg-forest\/10 {
+  background-color: rgba(74, 222, 128, 0.14) !important;
+}
+
+html.dark .bg-terracottaSoft,
+body.dark-mode .bg-terracottaSoft {
+  background-color: rgba(234, 88, 12, 0.16) !important;
+}
+
+html.dark .text-terracotta,
+body.dark-mode .text-terracotta {
+  color: #FB923C !important;
+}
+
+html.dark .border-borderWarm,
+body.dark-mode .border-borderWarm,
+html.dark .border-stone-200,
+body.dark-mode .border-stone-200,
+html.dark .border-stone-100,
+body.dark-mode .border-stone-100 {
+  border-color: #24382F !important;
+}
+
+html.dark input,
+body.dark-mode input,
+html.dark select,
+body.dark-mode select,
+html.dark textarea,
+body.dark-mode textarea {
+  background-color: #111D17 !important;
+  color: #F0F7F3 !important;
+  border-color: #2A4237 !important;
+}
+
+html.dark input::placeholder,
+body.dark-mode input::placeholder {
+  color: #698074 !important;
+}
+
+/* ==================== MCP APPS SDK HOST VARIABLES INTEGRATION ==================== */
+/* Supports @modelcontextprotocol/ext-apps host theme variables with Eco-Green fallbacks */
+:root {
+  --color-background-primary: var(--bg-paper);
+  --color-background-secondary: var(--bg-card);
+  --color-background-tertiary: var(--bg-sage-soft);
+  --color-text-primary: var(--text-ink);
+  --color-text-secondary: var(--text-muted);
+  --color-border-primary: var(--border-warm);
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Scrollbar halus */
+.reading-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.reading-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.reading-scroll::-webkit-scrollbar-thumb {
+  background: #A8B8AE;
+  border-radius: 9999px;
+}
+
+html.dark .reading-scroll::-webkit-scrollbar-thumb,
+body.dark-mode .reading-scroll::-webkit-scrollbar-thumb {
+  background: #2E483C;
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ruang_nalar": {
+      "command": "python",
+      "args": ["${PLUGIN_ROOT}/mcp_server.py"],
+      "env": {
+        "RUANG_NALAR_APP_HTML": "${PLUGIN_ROOT}/mcp-app.html"
+      }
+    }
+  }
+}

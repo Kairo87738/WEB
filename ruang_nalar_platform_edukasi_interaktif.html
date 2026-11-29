@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Nalar × AI Masuk PTN — Platform Edukasi & Simulasi UTBK Interaktif</title>
+
+  <!-- Google Fonts: Merriweather untuk judul editorial & Plus Jakarta Sans untuk antarmuka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1C1917',
+            muted: '#57534E',
+            forest: '#1B4332',
+            forestLight: '#2D6A4F',
+            ecoGreen: '#3E6B48',
+            ecoSage: '#9CAF88',
+            ecoSoft: '#EEF3EB',
+            terracotta: '#C2410C',
+            terracottaSoft: '#FFF7ED',
+            borderWarm: '#E2E8DD'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Merriweather"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Stylesheet Kustom (Eco-Green Landing Page, Duolingo Streak, reCAPTCHA, Dark/Light UI) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col eco-outer-frame selection:bg-forest/15 selection:text-forest">
+
+  <!-- ==================== WRAPPER KARTU UTAMA (SESUAI REFERENSI ECO-GREEN) ==================== -->
+  <div class="max-w-7xl mx-auto w-full px-2 sm:px-5 lg:px-8 py-3 sm:py-5 flex-1 flex flex-col">
+    <div class="bg-paper rounded-[28px] shadow-xl border border-borderWarm/80 overflow-hidden flex-1 flex flex-col">
+
+      <!-- ==================== BILAH NAVIGASI ATAS (ROUNDED WHITE TOP NAVBAR) ==================== -->
+      <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-borderWarm px-4 sm:px-7 py-3.5">
+        <div class="flex items-center justify-between gap-3">
+
+          <!-- Brand Logo (Kiri - Gaya "Poulls" Eco-Green untuk Ruang Nalar) -->
+          <button
+            type="button"
+            onclick="switchView('landing')"
+            class="flex items-center gap-2.5 text-left group focus:outline-none cursor-pointer"
+            aria-label="Kembali ke Halaman Pertama Ruang Nalar"
+          >
+            <span class="w-9 h-9 rounded-xl bg-[#3E6B48] text-white flex items-center justify-center shrink-0 shadow-xs transition-transform group-hover:scale-105">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </span>
+            <div>
+              <span class="block font-extrabold text-xl tracking-tight text-[#3E6B48] leading-none">RuangNalar</span>
+              <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-widest text-muted mt-0.5">AI Masuk PTN • SNBT</span>
+            </div>
+          </button>
+
+          <!-- Menu Navigasi Tengah (Home, Dashboard PTN, Pustaka Materi, Login) -->
+          <nav class="hidden md:flex items-center gap-1.5" aria-label="Navigasi Utama">
+            <button
+              id="nav-landing"
+              type="button"
+              onclick="switchView('landing')"
+              class="nav-pill-link active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#3E6B48] text-white transition-all shadow-xs cursor-pointer"
+            >
+              Home
+            </button>
+            <button
+              id="nav-dashboard"
+              type="button"
+              onclick="switchView('dashboard')"
+              class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-stone-700 hover:text-[#2D5A3C] hover:bg-[#EEF3EB] transition-all cursor-pointer"
+            >
+              Dashboard PTN
+            </button>
+            <button
+              id="nav-main"
+              type="button"
+              onclick="switchView('main')"
+              class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-stone-700 hover:text-[#2D5A3C] hover:bg-[#EEF3EB] transition-all cursor-pointer"
+            >
+              Katalog Materi
+            </button>
+            <button
+              id="nav-login-link"
+              type="button"
+              onclick="switchView('login')"
+              class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-stone-700 hover:text-[#2D5A3C] hover:bg-[#EEF3EB] transition-all cursor-pointer"
+            >
+              Login Google
+            </button>
+          </nav>
+
+          <!-- Aksi Kanan: Search Icon, Duolingo Streak Badge + Popover, Green Pill CTA, Settings Gear -->
+          <div class="relative flex items-center gap-2 sm:gap-2.5">
+
+            <!-- Tombol Ikon Pencarian Cepat (Sesuai Referensi) -->
+            <button
+              type="button"
+              onclick="switchView('main'); setTimeout(() => { const el = document.getElementById('search-input'); if (el) el.focus(); }, 120);"
+              class="p-2 rounded-full text-stone-600 hover:text-[#2D5A3C] hover:bg-[#EEF3EB] transition-colors cursor-pointer"
+              title="Cari Materi Belajar"
+              aria-label="Cari Materi Belajar"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </button>
+
+            <span class="hidden sm:inline-block h-5 w-px bg-borderWarm"></span>
+
+            <!-- ==================== DUOLINGO-STYLE STREAK ("STRIKE") DI POJOK KANAN ATAS ==================== -->
+            <button
+              id="streak-badge-btn"
+              type="button"
+              onclick="toggleStreakPopover()"
+              class="streak-badge-pill"
+              title="Strike Belajar Harian ala Duolingo — Klik untuk detail"
+              aria-label="Strike Belajar Harian"
+            >
+              <span class="streak-flame-icon" aria-hidden="true">🔥</span>
+              <span id="streak-count">7</span>
+              <span class="hidden sm:inline text-xs font-bold">Hari</span>
+            </button>
+
+            <!-- Popover Duolingo Streak -->
+            <div
+              id="streak-popover"
+              class="hidden absolute right-0 top-13 z-50 w-80 sm:w-88 bg-white rounded-2xl shadow-2xl border border-borderWarm p-5 space-y-4"
+              role="dialog"
+              aria-label="Panel Strike Belajar Harian"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-2xl">
+                    🔥
+                  </div>
+                  <div>
+                    <div class="flex items-baseline gap-1.5">
+                      <span id="popover-streak-count" class="text-2xl font-extrabold text-amber-600">7</span>
+                      <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Hari Strike!</span>
+                    </div>
+                    <p id="popover-streak-status" class="text-xs text-muted leading-snug mt-0.5">
+                      Selesaikan 1 sesi baca atau kuis hari ini untuk menyalakan strike!
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="toggleStreakPopover(false)"
+                  class="p-1 rounded-lg text-muted hover:text-ink"
+                  aria-label="Tutup Popover Strike"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <!-- Kalender Mingguan Sen-Min -->
+              <div class="p-3.5 rounded-xl bg-paper border border-borderWarm">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-muted mb-2.5">
+                  <span>Kalender Strike Minggu Ini</span>
+                  <span class="text-sky-600 font-bold">🧊 2 Streak Freeze Aktif</span>
+                </div>
+                <div id="streak-week-calendar" class="grid grid-cols-7 gap-1.5 text-center">
+                  <!-- Diisi otomatis oleh auth-settings.js -->
+                </div>
+              </div>
+
+              <!-- Target Belajar Harian -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-ink">Target Belajar Harian</span>
+                  <span id="streak-daily-label" class="font-bold text-[#3E6B48]">10/15 mnt (67%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                  <div
+                    id="streak-daily-bar"
+                    class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-300"
+                    style="width: 67%"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- Tombol Klaim / Tambah Strike -->
+              <button
+                id="streak-claim-btn"
+                type="button"
+                onclick="incrementDailyStreak('Klaim Latihan Cepat')"
+                class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm hover:from-amber-600 hover:to-orange-700 transition-all cursor-pointer"
+              >
+                🔥 Nyalakan Strike Hari Ini (+1 Hari)
+              </button>
+            </div>
+
+            <!-- Tombol Green Pill CTA (Masuk Google / Profil Pengguna - Sesuai Referensi "Getuch") -->
+            <button
+              id="nav-auth-btn"
+              type="button"
+              onclick="window.authState && window.authState.user ? switchView('dashboard') : switchView('login')"
+              class="eco-pill-btn px-4 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shadow-xs cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032 s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2 C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+              </svg>
+              <span>Masuk Google</span>
+            </button>
+
+            <!-- Tombol Menu Pengaturan (Settings Gear di Pojok Kanan Atas) -->
+            <button
+              id="settings-btn"
+              type="button"
+              onclick="toggleSettingsDrawer()"
+              class="p-2 rounded-full border border-borderWarm bg-paper text-stone-700 hover:text-[#2D5A3C] hover:border-[#3E6B48] transition-all cursor-pointer"
+              title="Pengaturan (Akun Google, Home, UI Gelap/Terang)"
+              aria-label="Buka Pengaturan"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Navigasi Mobile Ringkas -->
+        <div class="flex md:hidden items-center justify-between gap-1 pt-2.5 mt-2.5 border-t border-borderWarm overflow-x-auto">
+          <button type="button" onclick="switchView('landing')" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#EEF3EB] text-[#2D5A3C]">Home</button>
+          <button type="button" onclick="switchView('dashboard')" class="px-3 py-1 rounded-full text-xs font-medium text-muted">Dashboard PTN</button>
+          <button type="button" onclick="switchView('main')" class="px-3 py-1 rounded-full text-xs font-medium text-muted">Katalog Materi</button>
+          <button type="button" onclick="switchView('login')" class="px-3 py-1 rounded-full text-xs font-medium text-muted">Login Google</button>
+        </div>
+      </header>
+
+      <!-- ==================== AREA KONTEN UTAMA ==================== -->
+      <main class="flex-1 w-full">
+
+        <!-- ========================================================================= -->
+        <!-- 1. HALAMAN PERTAMA: LANDING PAGE ECO-GREEN (SESUAI REFERENSI GAMBAR)      -->
+        <!-- ========================================================================= -->
+        <section id="view-landing" class="view-panel">
+
+          <!-- A. SCENIC FOREST & SUNLIGHT HERO BANNER (FULL-BLEED MENYATU DENGAN NAVBAR) + OVERLAPPING SAGE SEARCH PILL -->
+          <div class="relative">
+
+            <!-- Scenic Eco-Green Hero Banner -->
+            <div class="eco-hero-banner min-h-[410px] sm:min-h-[470px] flex items-center relative">
+              <!-- Ilustrasi Latar Hutan Rindang, Sinar Matahari Hangat & Rumah Belajar Kayu (Persis Referensi) -->
+              <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#355834"/>
+                    <stop offset="38%" stop-color="#7D9960"/>
+                    <stop offset="100%" stop-color="#E6EFC8"/>
+                  </linearGradient>
+                  <radialGradient id="sunGlow" cx="48%" cy="15%" r="52%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+                    <stop offset="22%" stop-color="#FEF08A" stop-opacity="0.88"/>
+                    <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="meadowGrad" x1="0" y1="0" x2="0.8" y2="1">
+                    <stop offset="0%" stop-color="#8CB854"/>
+                    <stop offset="48%" stop-color="#588A3C"/>
+                    <stop offset="100%" stop-color="#1E3F23"/>
+                  </linearGradient>
+                  <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#6B4C3B"/>
+                    <stop offset="100%" stop-color="#3D291E"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Langit & Cahaya Matahari -->
+                <rect width="1200" height="540" fill="url(#heroSky)"/>
+                <circle cx="575" cy="82" r="320" fill="url(#sunGlow)"/>
+
+                <!-- Sinar Matahari Menembus Hutan (Sunbeams) -->
+                <polygon points="575,60 260,540 390,540" fill="#FEF9C3" opacity="0.16"/>
+                <polygon points="575,60 470,540 620,540" fill="#FEF9C3" opacity="0.22"/>
+                <polygon points="575,60 690,540 860,540" fill="#FEF9C3" opacity="0.15"/>
+
+                <!-- Perbukitan Hutan Berlapis di Kejauhan -->
+                <path d="M0 310 Q240 185 510 265 T980 215 T1200 260 L1200 540 L0 540 Z" fill="#4E6E46" opacity="0.58"/>
+                <path d="M0 345 Q310 245 620 305 T1200 285 L1200 540 L0 540 Z" fill="#365736" opacity="0.76"/>
+
+                <!-- Pohon Pinus Runcing di Tengah-Kanan (Persis Referensi) -->
+                <g opacity="0.86">
+                  <polygon points="755,140 725,295 785,295" fill="#2B4B2F"/>
+                  <polygon points="755,115 732,235 778,235" fill="#365C3A"/>
+                  <polygon points="885,95 842,300 928,300" fill="#223F27"/>
+                  <polygon points="885,68 852,220 918,220" fill="#2D5233"/>
+                  <polygon points="950,145 918,305 982,305" fill="#2A4A2E"/>
+                </g>
+
+                <!-- Bukit Rumput Hijau Terang Terkena Sinar Matahari -->
+                <path d="M0 415 Q380 295 790 355 T1200 410 L1200 540 L0 540 Z" fill="url(#meadowGrad)"/>
+                <ellipse cx="590" cy="382" rx="370" ry="58" fill="#B5DC6E" opacity="0.38"/>
+
+                <!-- Rumah Kayu Eco-Pavilion Modern di Sisi Kanan (Persis Referensi) -->
+                <g transform="translate(545, 178)">
+                  <!-- Bayangan Rumah di Rumput -->
+                  <ellipse cx="245" cy="198" rx="240" ry="24" fill="#142C19" opacity="0.58"/>
+
+                  <!-- Cerobong Batu -->
+                  <rect x="142" y="34" width="36" height="52" rx="2" fill="#8C7A6B"/>
+                  <rect x="138" y="30" width="44" height="7" rx="2" fill="#5C4D42"/>
+
+                  <!-- Dinding Kayu Utama -->
+                  <rect x="88" y="86" width="315" height="98" rx="3" fill="#5A3E2E"/>
+                  <!-- Garis Tekstur Papan Kayu -->
+                  <line x1="88" y1="108" x2="403" y2="108" stroke="#462F22" stroke-width="1.5"/>
+                  <line x1="88" y1="130" x2="403" y2="130" stroke="#462F22" stroke-width="1.5"/>
+                  <line x1="88" y1="152" x2="403" y2="152" stroke="#462F22" stroke-width="1.5"/>
+
+                  <!-- Atap Genteng Miring Lebar (Overhang Teras) -->
+                  <polygon points="15,96 310,30 455,82 118,112" fill="url(#roofGrad)"/>
+                  <polygon points="15,96 118,112 118,119 15,103" fill="#8D654B"/>
+                  <polygon points="118,112 455,82 455,89 118,119" fill="#5B3E2E"/>
+
+                  <!-- Tiang Kayu Teras Kiri -->
+                  <rect x="48" y="102" width="9" height="82" fill="#4A3223"/>
+                  <rect x="114" y="110" width="10" height="75" fill="#4A3223"/>
+
+                  <!-- Jendela Kaca Besar Bercahaya Kuning-Oranye Hangat -->
+                  <rect x="148" y="104" width="72" height="70" rx="2" fill="#FDE047"/>
+                  <rect x="230" y="102" width="82" height="72" rx="2" fill="#FEF08A"/>
+                  <rect x="322" y="104" width="46" height="68" rx="2" fill="#FACC15"/>
+                  <!-- Pantulan Cahaya Innen -->
+                  <rect x="154" y="110" width="26" height="58" fill="#FFFBEB" opacity="0.65"/>
+                  <rect x="238" y="108" width="32" height="60" fill="#FFFBEB" opacity="0.75"/>
+
+                  <!-- Kusen Jendela Kayu -->
+                  <line x1="184" y1="104" x2="184" y2="174" stroke="#4A3223" stroke-width="3.5"/>
+                  <line x1="271" y1="102" x2="271" y2="174" stroke="#4A3223" stroke-width="3.5"/>
+                  <line x1="148" y1="142" x2="368" y2="142" stroke="#4A3223" stroke-width="2.5"/>
+
+                  <!-- Lantai Dek Teras Batu/Kayu -->
+                  <polygon points="38,182 410,182 435,197 20,197" fill="#A8A29E"/>
+                  <polygon points="75,197 425,197 440,206 60,206" fill="#78716C"/>
+
+                  <!-- Semak-Semak Taman di Depan Teras -->
+                  <ellipse cx="42" cy="182" rx="26" ry="14" fill="#2D5731"/>
+                  <ellipse cx="185" cy="181" rx="45" ry="15" fill="#3B6E3E"/>
+                  <ellipse cx="222" cy="183" rx="32" ry="13" fill="#4D844E"/>
+                </g>
+
+                <!-- Bingkai Pohon Rindang Besar di Sisi Kiri & Kanan Depan -->
+                <path d="M0 0 L115 0 Q92 185 78 395 L0 420 Z" fill="#132617" opacity="0.88"/>
+                <circle cx="85" cy="58" r="125" fill="#1E3D23" opacity="0.9"/>
+                <circle cx="210" cy="28" r="98" fill="#2E5734" opacity="0.78"/>
+                <circle cx="35" cy="425" r="85" fill="#1A3620" opacity="0.92"/>
+                <circle cx="1125" cy="85" r="130" fill="#244A2B" opacity="0.88"/>
+                <circle cx="1035" cy="45" r="95" fill="#37643C" opacity="0.75"/>
+                <circle cx="1150" cy="410" r="105" fill="#17331D" opacity="0.94"/>
+              </svg>
+
+              <!-- Gradasi Overlay untuk Keterbacaan Teks di Kiri -->
+              <div class="eco-hero-overlay absolute inset-0"></div>
+              <div class="eco-sunburst absolute inset-0"></div>
+
+              <!-- Konten Teks Hero (Kiri - Persis Komposisi "Find Eco-Friendly Homes Easily") -->
+              <div class="relative z-10 px-6 sm:px-12 lg:px-16 py-12 sm:py-16 max-w-2xl space-y-4 text-white">
+
+                <!-- Pill Badge Kecil di Atas Judul: Kotak Putih Ikon User di Kiri + Pill Hijau di Kanan -->
+                <div class="inline-flex items-center rounded-full bg-[#3E6B42] border border-white/30 p-0.5 pr-3.5 shadow-md">
+                  <span class="w-6 h-6 rounded-full bg-white text-[#2D5A3C] flex items-center justify-center mr-2 shadow-xs">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <span class="text-[11px] sm:text-xs font-semibold tracking-wide text-emerald-50">
+                    Ruang Nalar • AI Masuk PTN
+                  </span>
+                </div>
+
+                <!-- Headline Tebal 2 Baris -->
+                <h1 class="font-sans text-3xl sm:text-5xl font-extrabold leading-[1.12] tracking-tight drop-shadow-md">
+                  Find Eco-Friendly<br />Study Space Easily
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-xs sm:text-sm text-emerald-50/95 leading-relaxed max-w-md font-normal drop-shadow-xs">
+                  Raih kampus PTN impian lebih tenang &amp; terarah. Dilengkapi modul bacaan mendalam, simulasi Tryout UTBK-SNBT berwaktu, dan bimbingan Kak AI 24/7.
+                </p>
+
+                <!-- Tombol Pill Hijau dengan Border Putih Halus + Ringkasan 7 Subtes SNBT -->
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onclick="switchView('dashboard')"
+                    class="px-7 py-2.5 rounded-full bg-[#3E6B42]/95 hover:bg-[#2E5432] text-white font-semibold text-xs sm:text-sm border-[1.5px] border-white/85 shadow-lg transition-all cursor-pointer"
+                  >
+                    Mulai Simulasi &amp; Tryout →
+                  </button>
+                  <button
+                    type="button"
+                    onclick="switchView('login')"
+                    class="px-5 py-2.5 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur-xs text-white font-semibold text-xs sm:text-sm border border-white/35 transition-all inline-flex items-center gap-2 cursor-pointer"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032 s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2 C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+                    </svg>
+                    <span>Login Akun Google</span>
+                  </button>
+                </div>
+
+                <!-- Micro-Badges Standar Resmi UTBK-SNBT (aimasukptn.com) -->
+                <div class="pt-2 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-100/90">
+                  <span class="px-2.5 py-1 rounded-full bg-black/25 border border-white/15">✓ 7 Subtes Resmi SNBT</span>
+                  <span class="px-2.5 py-1 rounded-full bg-black/25 border border-white/15">✓ Sistem Penilaian IRT</span>
+                  <span class="px-2.5 py-1 rounded-full bg-black/25 border border-white/15">✓ Tutor Kak AI 24/7</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- B. OVERLAPPING SAGE-GREEN PILL SEARCH / FILTER BAR (STRADDLING BOTTOM OF HERO) -->
+            <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-8 -mt-10 sm:-mt-12">
+              <div class="eco-search-pill-bar rounded-3xl sm:rounded-full p-3.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+
+                <!-- Pill Putih Dalam dengan 2 Segmen Input + Ikon User, Search, dan Badge Hijau -->
+                <div class="flex-1 bg-white rounded-2xl sm:rounded-full px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 shadow-sm border border-stone-200/90">
+
+                  <!-- Segmen 1: Pilihan Subtes / Bidang Kajian -->
+                  <div class="flex items-center gap-2 sm:w-5/12 min-w-0">
+                    <label for="hero-pill-category" class="sr-only">Pilih Bidang Kajian</label>
+                    <select
+                      id="hero-pill-category"
+                      class="w-full bg-transparent text-xs sm:text-sm font-medium text-stone-600 focus:outline-none cursor-pointer truncate"
+                    >
+                      <option value="Semua">Pilih Subtes / Bidang SNBT</option>
+                      <option value="Sains & Teknologi">Sains &amp; Teknologi (PU &amp; Saintek)</option>
+                      <option value="Literasi & Bahasa">Literasi &amp; Bahasa (PBM &amp; EYD V)</option>
+                      <option value="Logika & Matematika">Logika &amp; Matematika (PK &amp; PM)</option>
+                      <option value="Sejarah & Sosial">Sejarah &amp; Sosial (Literasi &amp; Soshum)</option>
+                    </select>
+                  </div>
+
+                  <!-- Garis Pemisah Vertikal -->
+                  <span class="hidden sm:block h-5 w-px bg-stone-300"></span>
+
+                  <!-- Segmen 2: Input Topik / Target PTN + Ikon-Ikon Kanan -->
+                  <div class="flex items-center justify-between gap-2 flex-1 min-w-0">
+                    <input
+                      id="hero-pill-query"
+                      type="text"
+                      placeholder="Cari materi: Fotosintesis, EYD, Peluang..."
+                      onkeydown="if(event.key==='Enter') handleHeroPillAction()"
+                      class="w-full bg-transparent text-xs sm:text-sm text-stone-700 placeholder:text-stone-400 focus:outline-none"
+                    />
+
+                    <!-- 3 Ikon Kecil di Ujung Kanan Pill Putih (User, Search, Green Count Badge - Persis Referensi) -->
+                    <div class="flex items-center gap-2.5 shrink-0 pl-1">
+                      <button
+                        type="button"
+                        onclick="switchView('login')"
+                        class="text-stone-400 hover:text-[#3E6B42] transition-colors cursor-pointer"
+                        title="Profil Akun Google"
+                      >
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        onclick="handleHeroPillAction()"
+                        class="text-stone-400 hover:text-[#3E6B42] transition-colors cursor-pointer"
+                        title="Cari Materi"
+                      >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                      </button>
+                      <span class="w-5 h-5 rounded-full bg-[#3E6B42] text-white text-[10px] font-bold flex items-center justify-center shadow-xs" title="8 Modul Tersedia">
+                        8
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- Tombol Aksi Hijau Tua di Kanan Pill Bar (Persis Referensi "Compic 1") -->
+                <button
+                  type="button"
+                  onclick="handleHeroPillAction()"
+                  class="px-7 py-2.5 rounded-2xl sm:rounded-full bg-[#3E6B42] hover:bg-[#2E5432] text-white text-xs sm:text-sm font-bold shadow-md transition-all shrink-0 cursor-pointer"
+                >
+                  Cari Materi
+                </button>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- C. BAGIAN 2 KOLOM: "WELCOME ON RUANG NALAR?" (GAMBAR BERBINGKAI + BADGE BULAT HIJAU DI KIRI, TEKS DI KANAN) -->
+          <div class="max-w-5xl mx-auto px-5 sm:px-10 py-14 sm:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+              <!-- Kolom Kiri: Kartu Ilustrasi Rumah Belajar Berbingkai Putih + Badge Bulat Hijau Kiri Atas + Badge Tanaman Kanan Bawah -->
+              <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-[340px]">
+
+                  <!-- Badge Lingkaran Hijau Tua di Pojok Kiri Atas ("Find Home / Visi Nalar" - Persis Referensi) -->
+                  <div class="absolute -top-6 -left-5 z-20 w-20 h-20 rounded-full bg-[#3E6B42] text-white border-[3px] border-white shadow-lg flex flex-col items-center justify-center text-center p-1">
+                    <svg class="w-5 h-5 mb-0.5 text-emerald-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                    </svg>
+                    <span class="text-[10px] font-bold leading-tight">Visi Nalar</span>
+                  </div>
+
+                  <!-- Bingkai Putih Kartu Gambar (Persis Referensi) -->
+                  <div class="eco-framed-photo">
+                    <div class="rounded-lg overflow-hidden h-52 w-full bg-[#E5EFE0]">
+                      <!-- Ilustrasi Kabin Kayu A-Frame & Hutan Pinus (Persis Referensi) -->
+                      <svg class="w-full h-full object-cover" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="420" height="260" fill="#E3F0DC"/>
+                        <!-- Pohon Pinus Latar -->
+                        <polygon points="75,38 35,175 115,175" fill="#2A5235"/>
+                        <polygon points="120,55 85,175 155,175" fill="#366342"/>
+                        <polygon points="335,35 290,175 380,175" fill="#2A5235"/>
+                        <polygon points="375,60 340,175 410,175" fill="#3B6B47"/>
+                        <!-- Rumput Halaman -->
+                        <path d="M0 175 Q210 165 420 178 L420 260 L0 260 Z" fill="#5D9149"/>
+                        <!-- Rumah Kayu A-Frame Bertingkat -->
+                        <polygon points="105,130 225,65 345,130 345,186 105,186" fill="#8C583A"/>
+                        <polygon points="90,134 225,58 360,134 350,141 225,69 100,141" fill="#472D1E"/>
+                        <!-- Jendela Atas & Bawah -->
+                        <rect x="200" y="92" width="50" height="28" rx="2" fill="#CFE8F7" stroke="#472D1E" stroke-width="3"/>
+                        <line x1="225" y1="92" x2="225" y2="120" stroke="#472D1E" stroke-width="2.5"/>
+                        <rect x="142" y="142" width="40" height="32" rx="2" fill="#FDE68A" stroke="#472D1E" stroke-width="2.5"/>
+                        <rect x="212" y="140" width="24" height="46" rx="2" fill="#3E2517"/>
+                        <rect x="255" y="142" width="50" height="32" rx="2" fill="#FDE68A" stroke="#472D1E" stroke-width="2.5"/>
+                        <!-- Jalan Masuk Driveway -->
+                        <polygon points="215,186 285,186 370,260 235,260" fill="#D6D3CD"/>
+                        <!-- Semak -->
+                        <ellipse cx="162" cy="183" rx="30" ry="12" fill="#3E6B42"/>
+                        <ellipse cx="315" cy="183" rx="25" ry="11" fill="#3E6B42"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Badge Lingkaran Kecil Tanaman Oranye/Hijau di Pojok Kanan Bawah (Persis Referensi) -->
+                  <div class="absolute -bottom-4 -right-4 z-20 w-13 h-13 rounded-full bg-white shadow-lg border-2 border-white flex items-center justify-center">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-lg shadow-inner" title="Pertumbuhan Progres Belajar">
+                      🌿
+                    </span>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Kolom Kanan: Judul Editorial, Deskripsi, Tombol Pill Hijau & Tautan Sekunder (Persis Referensi "Welcome on Treopps?") -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="cookie-session-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-muted border border-borderWarm">
+                    🍪 Cookies Siap — Auto-Login 30 Hari
+                  </span>
+                </div>
+
+                <h2 class="font-sans text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                  Welcome on Ruang Nalar?
+                </h2>
+
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Terinspirasi dari ketenangan ruang baca alami dan alur belajar pintar <strong>aimasukptn.com (AI Masuk PTN)</strong>, Ruang Nalar memadukan modul bacaan terstruktur, latihan soal UTBK-SNBT adaptif, evaluasi skor IRT &amp; peluang lulus PTN, serta diskusi interaktif bersama <strong>Kak AI 24/7</strong>.
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center gap-5">
+                  <button
+                    type="button"
+                    onclick="switchView('dashboard')"
+                    class="eco-pill-btn px-6 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-md cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                    <span>Simulasi PTN</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleKakAiModal(true)"
+                    class="text-xs sm:text-sm font-semibold text-muted hover:text-[#2D5A3C] transition-colors cursor-pointer"
+                  >
+                    Tanya Kak AI →
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- D. BAGIAN 3 KARTU SHOWCASE DI ATAS LATAR SAGE LEMBUT (PERSIS REFERENSI "10 Whilalagy Ear Tains?") -->
+          <div class="eco-showcase-section py-12 sm:py-15 px-5 sm:px-10 border-t border-borderWarm">
+            <div class="max-w-6xl mx-auto">
+
+              <div class="text-center max-w-xl mx-auto mb-9">
+                <h2 class="font-sans text-xl sm:text-2xl font-extrabold text-[#2D5A3C]">
+                  Bidang Kajian &amp; Simulasi Unggulan?
+                </h2>
+              </div>
+
+              <!-- 3-Card Showcase Grid -->
+              <div id="landing-showcase-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Diisi otomatis oleh app.js -->
+              </div>
+
+              <!-- Pagination Dots (Persis Referensi di Bawah 3 Kartu) -->
+              <div class="mt-8 flex items-center justify-center gap-2" role="tablist" aria-label="Halaman Kartu Unggulan">
+                <button
+                  id="showcase-dot-0"
+                  type="button"
+                  onclick="renderLandingShowcase(0)"
+                  class="w-2.5 h-2.5 rounded-full bg-[#3E6B42] transition-all scale-110 cursor-pointer"
+                  aria-label="Halaman 1"
+                ></button>
+                <button
+                  id="showcase-dot-1"
+                  type="button"
+                  onclick="renderLandingShowcase(1)"
+                  class="w-2.5 h-2.5 rounded-full bg-[#9CAF88]/60 hover:bg-[#3E6B42] transition-all cursor-pointer"
+                  aria-label="Halaman 2"
+                ></button>
+                <span class="w-2 h-2 rounded-full bg-[#9CAF88]/40"></span>
+                <span class="w-2 h-2 rounded-full bg-[#9CAF88]/40"></span>
+                <span class="w-2 h-2 rounded-full bg-[#9CAF88]/40"></span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- E. ALUR BELAJAR 5 TAHAP MIRIP AIMASUKPTN.COM (STEP-BY-STEP INTERAKTIF) -->
+          <div class="max-w-6xl mx-auto px-5 sm:px-10 py-12 sm:py-14 border-t border-borderWarm">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#3E6B48]">Alur Sistem Pintar</span>
+                <h2 class="font-sans text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
+                  5 Langkah Menuju Kampus PTN Impian (Alur AI Masuk PTN)
+                </h2>
+              </div>
+              <button
+                type="button"
+                onclick="switchView('dashboard')"
+                class="text-xs sm:text-sm font-bold text-[#3E6B48] hover:text-[#2D5A3C] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <span>Buka Dashboard Simulasi</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <!-- Tahap 1 -->
+              <div
+                onclick="switchView('login')"
+                class="p-4 rounded-2xl bg-white border border-borderWarm hover:border-[#3E6B48] hover:shadow-md transition-all cursor-pointer space-y-2"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-xl bg-[#EEF3EB] text-[#2D5A3C] text-xs font-extrabold flex items-center justify-center">01</span>
+                  <span class="text-base">🔐</span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-extrabold text-ink">Login Google &amp; Cookies</h3>
+                <p class="text-[11px] text-muted leading-relaxed">
+                  Masuk khusus dengan Akun Google (@gmail.com) + reCAPTCHA. Sesi tersimpan di Cookies 30 hari.
+                </p>
+              </div>
+
+              <!-- Tahap 2 -->
+              <div
+                onclick="toggleSettingsDrawer(true)"
+                class="p-4 rounded-2xl bg-white border border-borderWarm hover:border-[#3E6B48] hover:shadow-md transition-all cursor-pointer space-y-2"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-xl bg-[#EEF3EB] text-[#2D5A3C] text-xs font-extrabold flex items-center justify-center">02</span>
+                  <span class="text-base">🎯</span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-extrabold text-ink">Target PTN &amp; Jurusan</h3>
+                <p class="text-[11px] text-muted leading-relaxed">
+                  Tentukan kampus impian (UI, ITB, UGM, dll.) untuk membandingkan skor Anda dengan Passing Grade.
+                </p>
+              </div>
+
+              <!-- Tahap 3 -->
+              <div
+                onclick="switchView('main')"
+                class="p-4 rounded-2xl bg-white border border-borderWarm hover:border-[#3E6B48] hover:shadow-md transition-all cursor-pointer space-y-2"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-xl bg-[#EEF3EB] text-[#2D5A3C] text-xs font-extrabold flex items-center justify-center">03</span>
+                  <span class="text-base">📚</span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-extrabold text-ink">Ruang Baca &amp; Strike 🔥</h3>
+                <p class="text-[11px] text-muted leading-relaxed">
+                  Pelajari modul terkurasi &amp; mini kuis setiap hari untuk menjaga api Strike ala Duolingo tetap menyala.
+                </p>
+              </div>
+
+              <!-- Tahap 4 -->
+              <div
+                onclick="switchView('dashboard'); setTimeout(() => { const el = document.getElementById('dashboard-tryout-section'); if (el) el.scrollIntoView({behavior:'smooth'}); }, 150);"
+                class="p-4 rounded-2xl bg-white border border-borderWarm hover:border-[#3E6B48] hover:shadow-md transition-all cursor-pointer space-y-2"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-xl bg-[#EEF3EB] text-[#2D5A3C] text-xs font-extrabold flex items-center justify-center">04</span>
+                  <span class="text-base">⏱️</span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-extrabold text-ink">Tryout SNBT &amp; Skor IRT</h3>
+                <p class="text-[11px] text-muted leading-relaxed">
+                  Kerjakan simulasi UTBK berwaktu dengan penilaian Item Response Theory (IRT) &amp; peringkat nasional.
+                </p>
+              </div>
+
+              <!-- Tahap 5 -->
+              <div
+                onclick="toggleKakAiModal(true)"
+                class="p-4 rounded-2xl bg-white border border-borderWarm hover:border-[#3E6B48] hover:shadow-md transition-all cursor-pointer space-y-2"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-xl bg-[#EEF3EB] text-[#2D5A3C] text-xs font-extrabold flex items-center justify-center">05</span>
+                  <span class="text-base">🤖</span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-extrabold text-ink">Diskusi Kak AI 24/7</h3>
+                <p class="text-[11px] text-muted leading-relaxed">
+                  Bedah pembahasan soal yang keliru langkah demi langkah bersama tutor pintar Kak AI kapan saja.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- 2. HALAMAN LOGIN (GOOGLE ACCOUNT ONLY + RECAPTCHA V2 + COOKIES)           -->
+        <!-- ========================================================================= -->
+        <section id="view-login" class="view-panel hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-xl border border-borderWarm overflow-hidden">
+
+            <!-- Panel Info Kiri (Eco-Green Branding & Keunggulan Cookies) -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-[#1B4332] via-[#2D5A3C] to-[#4A7C59] text-white p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
+                  🔒 Autentikasi Resmi Google
+                </span>
+                <h1 class="font-editorial text-2xl sm:text-3xl font-bold leading-snug">
+                  Masuk Cepat dengan Akun Google Anda
+                </h1>
+                <p class="text-xs sm:text-sm text-emerald-50/90 leading-relaxed">
+                  Untuk menjaga keamanan dan sinkronisasi target PTN, Ruang Nalar hanya menggunakan autentikasi <strong>Akun Google (@gmail.com)</strong> yang dilindungi verifikasi <strong>reCAPTCHA</strong>.
+                </p>
+              </div>
+
+              <div class="space-y-3 text-xs bg-black/20 p-4 rounded-2xl border border-white/15">
+                <p class="font-bold text-emerald-200 uppercase tracking-wider">Keunggulan Sesi Cookies:</p>
+                <ul class="space-y-2 text-emerald-50/95">
+                  <li class="flex items-start gap-2">
+                    <span>🍪</span>
+                    <span><strong>Auto-Login 30 Hari:</strong> Tidak perlu login berulang setiap membuka aplikasi.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span>🔥</span>
+                    <span><strong>Sinkronisasi Strike:</strong> Strike belajar harian ala Duolingo tersimpan aman.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span>🎯</span>
+                    <span><strong>Rekomendasi Kak AI:</strong> Menyesuaikan Target PTN &amp; Program Studi pilihan Anda.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel Form Login Google Kanan -->
+            <div class="lg:col-span-7 p-7 sm:p-9 space-y-6">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#3E6B48]">Khusus Akun Google</span>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">Pilih Akun Google untuk Masuk</h2>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-stone-100 flex items-center justify-center">
+                  <!-- Logo Google G Berwarna -->
+                  <svg class="w-5 h-5" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                    <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
+                    <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.9 7.4 24 12 24z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Daftar Akun Google Tersimpan (Diisi oleh auth-settings.js) -->
+              <div class="space-y-2.5">
+                <label class="block text-xs font-bold uppercase tracking-wider text-muted">
+                  Akun Google Tersedia:
+                </label>
+                <div id="google-account-list" class="space-y-2">
+                  <!-- Diisi dinamis oleh auth-settings.js -->
+                </div>
+              </div>
+
+              <!-- Input Akun Google Kustom (@gmail.com) -->
+              <div id="custom-google-fields" class="hidden p-4 rounded-2xl bg-paper border border-borderWarm space-y-3">
+                <div>
+                  <label for="custom-google-name" class="block text-xs font-semibold text-ink mb-1">Nama Lengkap Akun Google</label>
+                  <input
+                    id="custom-google-name"
+                    type="text"
+                    placeholder="Contoh: Rizky Pratama"
+                    class="w-full px-3.5 py-2 rounded-xl border border-borderWarm bg-white text-xs sm:text-sm text-ink focus:outline-none focus:border-[#3E6B48]"
+                  />
+                </div>
+                <div>
+                  <label for="custom-google-email" class="block text-xs font-semibold text-ink mb-1">Alamat Email Google (Wajib @gmail.com)</label>
+                  <input
+                    id="custom-google-email"
+                    type="email"
+                    placeholder="namaanda@gmail.com"
+                    class="w-full px-3.5 py-2 rounded-xl border border-borderWarm bg-white text-xs sm:text-sm text-ink focus:outline-none focus:border-[#3E6B48]"
+                  />
+                </div>
+                <div>
+                  <label for="custom-google-ptn" class="block text-xs font-semibold text-ink mb-1">Target PTN &amp; Program Studi</label>
+                  <input
+                    id="custom-google-ptn"
+                    type="text"
+                    placeholder="Contoh: Universitas Indonesia (UI) - Ilmu Komputer"
+                    class="w-full px-3.5 py-2 rounded-xl border border-borderWarm bg-white text-xs sm:text-sm text-ink focus:outline-none focus:border-[#3E6B48]"
+                  />
+                </div>
+              </div>
+
+              <!-- Widget Verifikasi reCAPTCHA v2 Interaktif -->
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold uppercase tracking-wider text-muted">
+                  Verifikasi Keamanan reCAPTCHA:
+                </label>
+                <div
+                  id="recaptcha-box"
+                  onclick="triggerRecaptchaVerify('page')"
+                  class="recaptcha-container cursor-pointer"
+                  role="checkbox"
+                  aria-checked="false"
+                  tabindex="0"
+                  onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); triggerRecaptchaVerify('page'); }"
+                >
+                  <div class="flex items-center gap-3">
+                    <div id="recaptcha-checkbox" class="recaptcha-checkbox-box"></div>
+                    <span id="recaptcha-status-text" class="text-xs sm:text-sm font-semibold text-ink">
+                      Saya bukan robot
+                    </span>
+                  </div>
+                  <div class="flex flex-col items-center text-[10px] text-muted leading-tight">
+                    <svg class="w-6 h-6 text-blue-600 mb-0.5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V14h-2v2.93A8 8 0 0 1 4.07 11H7V9H4.07A8 8 0 0 1 11 4.07V7h2V4.07A8 8 0 0 1 19.93 9H17v2h2.93A8 8 0 0 1 13 16.93z"/>
+                    </svg>
+                    <span class="font-bold">reCAPTCHA</span>
+                    <span class="text-[9px]">Privasi - Persyaratan</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Checkbox Ingat Saya dengan Cookies -->
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <label class="inline-flex items-center gap-2.5 text-xs sm:text-sm text-ink cursor-pointer">
+                  <input
+                    id="remember-cookie-check"
+                    type="checkbox"
+                    checked
+                    class="w-4 h-4 rounded text-[#3E6B48] focus:ring-[#3E6B48]"
+                  />
+                  <span><strong>Ingat saya dengan Cookies</strong> (Auto-login mudah selama 30 hari)</span>
+                </label>
+              </div>
+
+              <!-- Pesan Error Validasi Login / reCAPTCHA -->
+              <div
+                id="login-error-msg"
+                class="hidden p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 text-xs font-semibold"
+                role="alert"
+              ></div>
+
+              <!-- Tombol Submit Masuk dengan Akun Google -->
+              <div class="space-y-3 pt-1">
+                <button
+                  id="google-login-submit-btn"
+                  type="button"
+                  onclick="handleGoogleLogin('page')"
+                  class="google-gis-btn cursor-pointer"
+                >
+                  <svg class="w-5 h-5" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                    <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
+                    <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.9 7.4 24 12 24z"/>
+                  </svg>
+                  <span>Lanjutkan Masuk dengan Akun Google</span>
+                </button>
+
+                <p class="text-[11px] text-center text-muted">
+                  Hanya menerima akun Google (<code>@gmail.com</code>). Dengan masuk, cookie sesi disimpan di peramban Anda.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- 3. HALAMAN DASHBOARD BELAJAR & SIMULASI (ALUR AIMASUKPTN.COM)             -->
+        <!-- ========================================================================= -->
+        <section id="view-dashboard" class="view-panel hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+          <!-- A. KARTU TARGET PTN, PELUANG LOLOS IRT & RINGKASAN PROGRES (GAYA AIMASUKPTN.COM) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+            <!-- Kartu Kiri (7 Kolom): Sapaan Personal, Target PTN & Peluang Lolos -->
+            <div class="lg:col-span-7 bg-gradient-to-br from-[#1B4332] via-[#2D5A3C] to-[#3E6B48] text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between gap-6">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
+                    🎯 Dashboard Simulasi AI Masuk PTN
+                  </span>
+                  <button
+                    type="button"
+                    onclick="toggleSettingsDrawer(true)"
+                    class="text-xs font-semibold text-emerald-100 hover:text-white underline underline-offset-2 cursor-pointer"
+                  >
+                    Ubah Target PTN
+                  </button>
+                </div>
+
+                <h1 id="dash-user-greeting" class="font-editorial text-2xl sm:text-3xl font-bold leading-tight">
+                  Halo, Calon Mahasiswa PTN!
+                </h1>
+
+                <div class="p-4 rounded-2xl bg-black/20 border border-white/15 space-y-2">
+                  <div class="flex items-center justify-between text-xs text-emerald-100">
+                    <span>Target Kampus &amp; Jurusan Impian:</span>
+                    <span class="font-bold text-amber-300">Passing Grade: 715</span>
+                  </div>
+                  <p id="dash-target-ptn-label" class="text-base sm:text-lg font-extrabold text-white">
+                    Universitas Indonesia (UI) — Ilmu Komputer (S1)
+                  </p>
+                  <div class="pt-1 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span>Estimasi Skor UTBK (IRT) Anda: <strong id="dash-irt-score" class="text-amber-300 text-sm">642</strong></span>
+                      <span id="dash-pass-chance" class="font-bold text-emerald-200">70% Peluang Lolos</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+                      <div id="dash-pass-bar" class="h-full bg-gradient-to-r from-amber-300 to-emerald-300 rounded-full transition-all duration-300" style="width: 70%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 Pilar Tombol Cepat (Alur aimasukptn.com: Latihan Soal, Tryout IRT, Tanya Kak AI, Pengaturan) -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button
+                  type="button"
+                  onclick="switchView('main')"
+                  class="p-3 rounded-2xl bg-white text-[#1B4332] hover:bg-emerald-50 font-bold text-xs text-center shadow-xs transition-all cursor-pointer"
+                >
+                  📚 Latihan Materi
+                </button>
+                <button
+                  type="button"
+                  onclick="document.getElementById('dashboard-tryout-section').scrollIntoView({behavior:'smooth'})"
+                  class="p-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs text-center border border-white/20 transition-all cursor-pointer"
+                >
+                  ⏱️ Tryout Mini
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleKakAiModal(true)"
+                  class="p-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs text-center border border-white/20 transition-all cursor-pointer"
+                >
+                  🤖 Tanya Kak AI
+                </button>
+                <button
+                  type="button"
+                  onclick="switchView('landing')"
+                  class="p-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs text-center border border-white/20 transition-all cursor-pointer"
+                >
+                  🏡 Halaman Awal
+                </button>
+              </div>
+            </div>
+
+            <!-- Kartu Kanan (5 Kolom): Statistik Progres, Strike & Kesiapan Subtes -->
+            <div class="lg:col-span-5 bg-white border border-borderWarm rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xs">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <p class="text-xs font-bold uppercase tracking-widest text-[#3E6B48]">Ringkasan Capaian</p>
+                  <button
+                    type="button"
+                    onclick="toggleStreakPopover(true)"
+                    class="inline-flex items-center gap-1 text-xs font-bold text-amber-600 hover:underline cursor-pointer"
+                  >
+                    <span>🔥 <span id="dash-streak-count">7</span> Hari Strike</span>
+                  </button>
+                </div>
+                <h2 class="font-editorial text-lg font-bold text-ink">
+                  Pantau konsistensi bacaan dan skor latihan harian Anda.
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-2xl bg-paper border border-borderWarm text-center">
+                  <p id="stat-total-modules" class="font-editorial text-2xl font-bold text-[#3E6B48]">8</p>
+                  <p class="text-[11px] text-muted mt-0.5">Modul Baca</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-paper border border-borderWarm text-center">
+                  <p id="stat-total-categories" class="font-editorial text-2xl font-bold text-[#3E6B48]">4</p>
+                  <p class="text-[11px] text-muted mt-0.5">Bidang SNBT</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-paper border border-borderWarm text-center">
+                  <p id="stat-total-quizzes" class="font-editorial text-2xl font-bold text-terracotta">20</p>
+                  <p class="text-[11px] text-muted mt-0.5">Bank Soal</p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-borderWarm space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-ink">Progres Penyelesaian Modul</span>
+                  <span id="dash-progress-label" class="font-bold text-[#3E6B48]">0 dari 8 modul (0%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                  <div id="dash-progress-bar" class="h-full bg-[#3E6B48] rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- B. REKOMENDASI HARIAN KAK AI ("MATERI PRIORITAS HARI INI") -->
+          <div class="bg-[#EEF3EB] border border-[#DCE5D7] rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#2D5A3C]">🤖 Rekomendasi Pintar Kak AI</span>
+                <h2 class="font-editorial text-xl sm:text-2xl font-bold text-ink mt-0.5">
+                  Prioritas Materi &amp; Subtes Hari Ini
+                </h2>
+              </div>
+              <button
+                type="button"
+                onclick="toggleKakAiModal(true)"
+                class="self-start sm:self-auto px-4 py-2 rounded-full bg-white text-[#2D5A3C] border border-[#9CAF88] text-xs font-bold hover:bg-[#3E6B48] hover:text-white transition-colors cursor-pointer"
+              >
+                💬 Diskusi dengan Kak AI
+              </button>
+            </div>
+
+            <div id="ai-recommendations-list" class="grid grid-cols-1 gap-3">
+              <!-- Diisi otomatis oleh app.js -->
+            </div>
+          </div>
+
+          <!-- B2. PETA 7 SUBTES RESMI UTBK-SNBT & ANALISIS SKOR IRT (STANDAR AIMASUKPTN.COM) -->
+          <div class="bg-white border border-borderWarm rounded-3xl p-6 sm:p-8 space-y-5 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-borderWarm">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#3E6B48]">Struktur Resmi SNPMB • 160 Soal • 195 Menit</span>
+                <h2 class="font-editorial text-xl sm:text-2xl font-bold text-ink mt-0.5">
+                  Peta 7 Subtes UTBK-SNBT &amp; Estimasi Skor IRT
+                </h2>
+              </div>
+              <span id="national-rank-badge" class="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-amber-500/15 text-amber-800 border border-amber-400/40 text-xs font-extrabold">
+                🏆 Peringkat Nasional: Top 12% (#1.420 / 12.500 Peserta)
+              </span>
+            </div>
+
+            <div id="seven-subtests-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <!-- Diisi otomatis oleh app.js -->
+            </div>
+          </div>
+
+          <!-- C. EMPAT BIDANG KAJIAN & SUBTES UTAMA -->
+          <div id="pratinjau-kategori" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-[#3E6B48] mb-1">Kurikulum Terkurasi</p>
+                <h2 class="font-editorial text-2xl font-bold text-ink">Empat Bidang Kajian &amp; Subtes SNBT</h2>
+              </div>
+              <button
+                type="button"
+                onclick="switchView('main', 'Semua')"
+                class="text-sm font-bold text-[#3E6B48] hover:text-[#2D5A3C] inline-flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
+              >
+                <span>Buka Katalog Lengkap (8 Modul)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+
+            <div id="dashboard-category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Diisi otomatis melalui app.js -->
+            </div>
+          </div>
+
+          <!-- D. SIMULASI TRYOUT MINI UTBK-SNBT & EVALUASI SKOR IRT -->
+          <div id="dashboard-tryout-section" class="bg-white border border-borderWarm rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-borderWarm">
+              <div class="space-y-1">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#3E6B48]">Simulasi Ujian Berwaktu &amp; Pembahasan</span>
+                <h2 class="font-editorial text-xl sm:text-2xl font-bold text-ink">
+                  Tryout Mini UTBK-SNBT (Sistem Skor IRT)
+                </h2>
+                <p class="text-xs sm:text-sm text-muted">
+                  Jawab 4 soal representatif lintas subtes (PU, PBM, PK, Literasi) di bawah ini untuk memperbarui estimasi skor IRT, peringkat nasional, dan menyalakan Strike harian Anda.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 self-start sm:self-center shrink-0">
+                <button
+                  id="tryout-timer-btn"
+                  type="button"
+                  onclick="toggleTryoutTimer()"
+                  class="px-3.5 py-1.5 rounded-full bg-amber-500/15 text-amber-800 border border-amber-400/40 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer hover:bg-amber-500/25 transition-colors"
+                  title="Klik untuk Mulai / Jeda Timer Simulasi UTBK"
+                >
+                  <span>⏱️</span>
+                  <span id="tryout-timer-display">05:00</span>
+                </button>
+                <span id="tryout-status-badge" class="px-3 py-1.5 rounded-full bg-[#EEF3EB] text-[#2D5A3C] text-xs font-semibold">
+                  0/4 Terjawab
+                </span>
+              </div>
+            </div>
+
+            <div id="tryout-questions-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Diisi otomatis oleh app.js -->
+            </div>
+
+            <div class="pt-4 border-t border-borderWarm flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onclick="resetTryoutMini()"
+                class="px-4 py-2.5 rounded-full border border-borderWarm text-xs sm:text-sm font-semibold text-muted hover:text-ink hover:bg-stone-50 transition-colors cursor-pointer"
+              >
+                Ulangi Simulasi Tryout
+              </button>
+              <button
+                type="button"
+                onclick="submitTryoutMini()"
+                class="px-7 py-3 rounded-full bg-[#3E6B48] hover:bg-[#2D5A3C] text-white text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer"
+              >
+                Kumpulkan &amp; Hitung Skor IRT
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- 4. HALAMAN UTAMA (KATALOG MATERI & RUANG BACA INTERAKTIF)                 -->
+        <!-- ========================================================================= -->
+        <section id="view-main" class="view-panel hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+          <!-- Kepala Halaman Utama + Panel Progres -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-borderWarm">
+            <div class="space-y-2 max-w-2xl">
+              <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#3E6B48]">
+                <span>Pustaka Modul &amp; Latihan</span>
+                <span class="text-stone-300">/</span>
+                <button type="button" onclick="switchView('landing')" class="text-muted hover:text-ink underline underline-offset-2 normal-case font-medium cursor-pointer">
+                  Halaman Pertama
+                </button>
+                <span class="text-stone-300">/</span>
+                <button type="button" onclick="switchView('dashboard')" class="text-muted hover:text-ink underline underline-offset-2 normal-case font-medium cursor-pointer">
+                  Dashboard PTN
+                </button>
+              </div>
+              <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">Katalog Materi Pembelajaran</h1>
+              <p class="text-sm sm:text-base text-muted">
+                Pilih bidang kajian yang ingin Anda pelajari, baca materi secara saksama, diskusikan dengan Kak AI, lalu uji pemahaman melalui mini kuis.
+              </p>
+            </div>
+
+            <!-- Kartu Progres Belajar -->
+            <div class="bg-white border border-borderWarm rounded-2xl p-4 sm:p-5 w-full lg:w-80 shrink-0">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-muted">Progres Keseluruhan</span>
+                <span id="main-progress-percent" class="text-sm font-bold text-[#3E6B48]">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden mb-2.5">
+                <div id="main-progress-bar" class="h-full bg-[#3E6B48] rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-muted">
+                <span id="main-progress-count">0 dari 8 modul selesai</span>
+                <button
+                  id="reset-progress-btn"
+                  type="button"
+                  onclick="toggleResetConfirm(true)"
+                  class="text-muted hover:text-terracotta underline underline-offset-2 transition-colors cursor-pointer"
+                >
+                  Atur ulang
+                </button>
+              </div>
+              <!-- Konfirmasi Inline -->
+              <div id="reset-confirm-box" class="hidden mt-3 pt-3 border-t border-borderWarm flex items-center justify-between gap-2 text-xs">
+                <span class="text-ink font-medium">Hapus semua progres?</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="resetAllProgress()" class="px-2.5 py-1 rounded-md bg-terracotta text-white font-medium hover:bg-terracotta/90 cursor-pointer">Ya</button>
+                  <button type="button" onclick="toggleResetConfirm(false)" class="px-2.5 py-1 rounded-md border border-borderWarm text-muted hover:bg-stone-50 cursor-pointer">Batal</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bilah Filter Kategori & Pencarian -->
+          <div class="py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div id="category-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Kategori Materi">
+              <!-- Tombol filter diisi otomatis oleh app.js -->
+            </div>
+
+            <div class="relative w-full md:w-72">
+              <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Cari judul, subtes, atau topik..."
+                oninput="handleSearch(this.value)"
+                class="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-borderWarm rounded-full text-ink placeholder:text-stone-400 focus:outline-none focus:border-[#3E6B48] focus:ring-1 focus:ring-[#3E6B48]/30"
+              />
+            </div>
+          </div>
+
+          <!-- Daftar Kartu Modul -->
+          <div id="module-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Kartu modul diisi otomatis oleh app.js -->
+          </div>
+
+          <!-- Kondisi Kosong Pencarian -->
+          <div id="empty-state" class="hidden text-center py-16 bg-white border border-borderWarm rounded-2xl">
+            <p class="font-editorial text-lg font-bold text-ink mb-1">Materi tidak ditemukan</p>
+            <p class="text-sm text-muted mb-4">Coba gunakan kata kunci lain atau pilih kategori "Semua Materi".</p>
+            <button
+              type="button"
+              onclick="clearFilters()"
+              class="px-5 py-2.5 rounded-full bg-[#3E6B48] text-white text-sm font-semibold hover:bg-[#2D5A3C] transition-colors cursor-pointer"
+            >
+              Tampilkan Semua Materi
+            </button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ==================== FOOTER ==================== -->
+      <footer class="mt-auto border-t border-borderWarm bg-white px-6 py-5">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#3E6B48]"></span>
+            <p><strong class="font-editorial text-ink">Ruang Nalar × AI Masuk PTN</strong> — Platform edukasi &amp; persiapan SNBT interaktif.</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <button type="button" onclick="switchView('landing')" class="hover:text-ink cursor-pointer">Home</button>
+            <button type="button" onclick="switchView('dashboard')" class="hover:text-ink cursor-pointer">Dashboard</button>
+            <button type="button" onclick="switchView('login')" class="hover:text-ink cursor-pointer">Login Google</button>
+            <button type="button" onclick="toggleSettingsDrawer(true)" class="hover:text-ink cursor-pointer">Pengaturan</button>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER / MODAL MENU PENGATURAN (SETTINGS: AKUN, HOME, UI GELAP/TERANG) ==================== -->
+  <div
+    id="settings-drawer"
+    class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex justify-end"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settings-drawer-title"
+    onclick="if(event.target.id==='settings-drawer') toggleSettingsDrawer(false)"
+  >
+    <div class="bg-paper w-full max-w-md h-full shadow-2xl border-l border-borderWarm flex flex-col justify-between overflow-y-auto p-6 space-y-6">
+
+      <div class="space-y-6">
+        <!-- Header Pengaturan -->
+        <div class="flex items-center justify-between pb-4 border-b border-borderWarm">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-[#EEF3EB] text-[#2D5A3C] flex items-center justify-center font-bold">
+              ⚙️
+            </span>
+            <div>
+              <h2 id="settings-drawer-title" class="font-editorial text-lg font-bold text-ink">Menu Pengaturan</h2>
+              <p class="text-xs text-muted">Kelola Akun Google, Navigasi Home &amp; Tema UI</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="toggleSettingsDrawer(false)"
+            class="p-2 rounded-lg text-muted hover:text-ink hover:bg-stone-100 cursor-pointer"
+            aria-label="Tutup Pengaturan"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- 1. NAVIGASI CEPAT: HOME & HALAMAN UTAMA -->
+        <div class="space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-muted">1. Navigasi Home</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onclick="navigateFromSettings('landing')"
+              class="p-3.5 rounded-2xl bg-white border border-borderWarm hover:border-[#3E6B48] text-left transition-all flex items-center gap-3 cursor-pointer"
+            >
+              <span class="text-xl">🏡</span>
+              <div>
+                <p class="text-xs font-bold text-ink">Home (Landing)</p>
+                <p class="text-[11px] text-muted">Halaman Pertama</p>
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="navigateFromSettings('dashboard')"
+              class="p-3.5 rounded-2xl bg-white border border-borderWarm hover:border-[#3E6B48] text-left transition-all flex items-center gap-3 cursor-pointer"
+            >
+              <span class="text-xl">🎯</span>
+              <div>
+                <p class="text-xs font-bold text-ink">Dashboard PTN</p>
+                <p class="text-[11px] text-muted">Simulasi &amp; Progres</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. PENGATURAN TEMA: UI GELAP / TERANG -->
+        <div class="space-y-3 pt-2 border-t border-borderWarm">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-muted">2. Tampilan UI Gelap / Terang</p>
+              <p class="text-xs text-muted mt-0.5">Aktif: <strong id="theme-current-label" class="text-ink">Terang (Eco-Green)</strong></p>
+            </div>
+            <!-- Tombol Switch Toggle -->
+            <button
+              id="settings-theme-toggle-btn"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              onclick="toggleTheme()"
+              class="w-12 h-6 rounded-full bg-[#3E6B48] p-0.5 flex items-center transition-colors cursor-pointer"
+              title="Ubah UI Gelap / Terang"
+            >
+              <span
+                id="settings-theme-knob"
+                class="w-5 h-5 rounded-full bg-white shadow-md transform transition-transform"
+              ></span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              id="theme-option-light"
+              type="button"
+              onclick="setTheme('light')"
+              class="p-3.5 rounded-2xl bg-white border border-borderWarm text-left flex items-center justify-between cursor-pointer transition-all"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="text-lg">☀️</span>
+                <div>
+                  <p class="text-xs font-bold text-ink">UI Terang</p>
+                  <p class="text-[10px] text-muted">Eco-Green &amp; Paper</p>
+                </div>
+              </div>
+            </button>
+
+            <button
+              id="theme-option-dark"
+              type="button"
+              onclick="setTheme('dark')"
+              class="p-3.5 rounded-2xl bg-white border border-borderWarm text-left flex items-center justify-between cursor-pointer transition-all"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="text-lg">🌙</span>
+                <div>
+                  <p class="text-xs font-bold text-ink">UI Gelap</p>
+                  <p class="text-[10px] text-muted">Dark Forest Slate</p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. PENGATURAN AKUN GOOGLE & SESI COOKIES -->
+        <div class="space-y-3 pt-2 border-t border-borderWarm">
+          <p class="text-xs font-bold uppercase tracking-wider text-muted">3. Pengaturan Akun Google &amp; Cookies</p>
+
+          <!-- Kondisi Sudah Login Google -->
+          <div id="settings-account-logged-in" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-white border border-borderWarm flex items-center gap-3">
+              <div
+                id="settings-user-avatar"
+                class="w-11 h-11 rounded-full bg-[#3E6B48] text-white font-bold text-sm flex items-center justify-center shrink-0"
+              >
+                NP
+              </div>
+              <div class="min-w-0 flex-1">
+                <p id="settings-user-name" class="text-sm font-bold text-ink truncate">Nadia Putri Rahmawati</p>
+                <p id="settings-user-email" class="text-xs text-muted truncate">nadiaputri.utbk@gmail.com</p>
+                <p id="settings-cookie-token" class="text-[10px] text-emerald-700 font-mono truncate mt-0.5">
+                  rn_google_session_token=gis_oauth2...
+                </p>
+              </div>
+            </div>
+
+            <form onsubmit="saveAccountSettingsFromForm(event)" class="space-y-3 bg-white p-4 rounded-2xl border border-borderWarm">
+              <div>
+                <label for="settings-input-name" class="block text-xs font-semibold text-ink mb-1">Nama Profil Google</label>
+                <input
+                  id="settings-input-name"
+                  type="text"
+                  class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-paper text-xs text-ink focus:outline-none focus:border-[#3E6B48]"
+                />
+              </div>
+              <div>
+                <label for="settings-input-email" class="block text-xs font-semibold text-ink mb-1">Email Google (@gmail.com)</label>
+                <input
+                  id="settings-input-email"
+                  type="email"
+                  class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-paper text-xs text-ink focus:outline-none focus:border-[#3E6B48]"
+                />
+              </div>
+              <div>
+                <label for="settings-input-ptn" class="block text-xs font-semibold text-ink mb-1">Target PTN Impian</label>
+                <input
+                  id="settings-input-ptn"
+                  type="text"
+                  class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-paper text-xs text-ink focus:outline-none focus:border-[#3E6B48]"
+                />
+              </div>
+              <div>
+                <label for="settings-input-major" class="block text-xs font-semibold text-ink mb-1">Program Studi / Jurusan</label>
+                <input
+                  id="settings-input-major"
+                  type="text"
+                  class="w-full px-3 py-2 rounded-xl border border-borderWarm bg-paper text-xs text-ink focus:outline-none focus:border-[#3E6B48]"
+                />
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2">
+                <button
+                  type="submit"
+                  class="flex-1 py-2.5 px-4 rounded-xl bg-[#3E6B48] hover:bg-[#2D5A3C] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Simpan ke Cookies
+                </button>
+                <button
+                  type="button"
+                  onclick="handleGoogleLogout()"
+                  class="py-2.5 px-4 rounded-xl border border-red-500/40 text-red-600 hover:bg-red-500/10 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Keluar (Logout)
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Kondisi Belum Login -->
+          <div id="settings-account-logged-out" class="p-5 rounded-2xl bg-white border border-borderWarm space-y-3 text-center">
+            <p class="text-xs text-muted leading-relaxed">
+              Anda belum masuk dengan Akun Google. Masuk sekarang agar progres modul, target PTN, dan strike harian tersimpan di Cookies browser.
+            </p>
+            <button
+              type="button"
+              onclick="navigateFromSettings('login')"
+              class="w-full py-2.5 px-4 rounded-xl bg-[#3E6B48] hover:bg-[#2D5A3C] text-white text-xs font-bold transition-colors cursor-pointer"
+            >
+              Buka Halaman Login Google
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-borderWarm text-[11px] text-muted flex items-center justify-between">
+        <span>Ruang Nalar v2.5 (Eco-Green)</span>
+        <span>Cookies &amp; reCAPTCHA Aktif</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TANYA KAK AI (AI TUTOR 24/7) ==================== -->
+  <div
+    id="kak-ai-modal"
+    class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="kak-ai-title"
+    onclick="if(event.target.id==='kak-ai-modal') toggleKakAiModal(false)"
+  >
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-borderWarm overflow-hidden flex flex-col h-[520px]">
+      <div class="px-6 py-4 bg-[#3E6B48] text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center font-bold text-sm">🤖</span>
+          <div>
+            <h3 id="kak-ai-title" class="font-bold text-sm sm:text-base">Tanya Kak AI 24/7 — Tutor SNBT</h3>
+            <p class="text-[11px] text-emerald-100">Bahas konsep dasar, trik silogisme, EYD V &amp; peluang</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="toggleKakAiModal(false)"
+          class="p-1.5 rounded-lg text-white/80 hover:text-white cursor-pointer"
+          aria-label="Tutup Kak AI"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="kak-ai-chat-box" class="flex-1 overflow-y-auto p-5 space-y-3.5 bg-paper">
+        <!-- Pesan chat dirender oleh app.js -->
+      </div>
+
+      <!-- Saran Pertanyaan Cepat -->
+      <div class="px-4 py-2 bg-white border-t border-borderWarm flex items-center gap-1.5 overflow-x-auto text-[11px]">
+        <button type="button" onclick="sendKakAiMessage('Trik membedakan Fakta dan Opini')" class="px-2.5 py-1 rounded-full bg-[#EEF3EB] text-[#2D5A3C] font-semibold shrink-0 cursor-pointer">Fakta vs Opini</button>
+        <button type="button" onclick="sendKakAiMessage('Rumus Penalaran Deduktif & Induktif')" class="px-2.5 py-1 rounded-full bg-[#EEF3EB] text-[#2D5A3C] font-semibold shrink-0 cursor-pointer">Deduktif vs Induktif</button>
+        <button type="button" onclick="sendKakAiMessage('Aturan kata depan di EYD V')" class="px-2.5 py-1 rounded-full bg-[#EEF3EB] text-[#2D5A3C] font-semibold shrink-0 cursor-pointer">Kaidah EYD V</button>
+      </div>
+
+      <div class="p-4 bg-white border-t border-borderWarm flex items-center gap-2">
+        <input
+          id="kak-ai-input"
+          type="text"
+          placeholder="Ketik pertanyaan materi atau soal UTBK..."
+          onkeydown="if(event.key==='Enter') sendKakAiMessage()"
+          class="flex-1 px-4 py-2.5 rounded-full border border-borderWarm bg-paper text-xs sm:text-sm text-ink focus:outline-none focus:border-[#3E6B48]"
+        />
+        <button
+          type="button"
+          onclick="sendKakAiMessage()"
+          class="px-5 py-2.5 rounded-full bg-[#3E6B48] hover:bg-[#2D5A3C] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+        >
+          Kirim
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL RUANG BACA & MINI KUIS ==================== -->
+  <div
+    id="reader-modal"
+    class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-xs flex items-center justify-center p-0 sm:p-4 lg:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reader-title"
+  >
+    <div class="bg-paper w-full max-w-4xl h-full sm:h-[90vh] sm:rounded-3xl border border-borderWarm shadow-2xl flex flex-col overflow-hidden">
+
+      <!-- Header Panel Baca -->
+      <div class="px-5 sm:px-8 py-4 bg-white border-b border-borderWarm flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="reader-category" class="px-3 py-1 rounded-full bg-[#EEF3EB] text-[#2D5A3C] text-xs font-semibold truncate">
+            Kategori
+          </span>
+          <span id="reader-meta" class="text-xs text-muted hidden sm:inline">5 menit baca</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="reader-complete-btn"
+            type="button"
+            onclick="toggleCurrentModuleComplete()"
+            class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+          >
+            <!-- Diisi dinamis -->
+          </button>
+          <button
+            type="button"
+            onclick="closeReader()"
+            class="p-2 rounded-full text-muted hover:text-ink hover:bg-stone-100 transition-colors cursor-pointer"
+            aria-label="Tutup panel baca"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Konten Panel Baca yang Dapat Digulir -->
+      <div id="reader-scroll-container" class="flex-1 overflow-y-auto reading-scroll px-5 sm:px-10 py-8">
+        <article class="max-w-2xl mx-auto">
+          <!-- Judul & Subjudul -->
+          <header class="pb-6 mb-8 border-b border-borderWarm">
+            <h2 id="reader-title" class="font-editorial text-2xl sm:text-3xl font-bold text-ink leading-snug mb-3">
+              Judul Modul
+            </h2>
+            <p id="reader-subtitle" class="text-base text-muted leading-relaxed">
+              Ringkasan singkat modul.
+            </p>
+          </header>
+
+          <!-- Isi Bacaan -->
+          <div id="reader-body" class="space-y-6 text-ink/90 text-[15px] sm:text-base leading-[1.8]">
+            <!-- Paragraf materi diisi dinamis -->
+          </div>
+
+          <!-- Poin Penting / Intisari -->
+          <div id="reader-takeaways" class="mt-8 p-5 sm:p-6 rounded-2xl bg-white border border-borderWarm">
+            <!-- Diisi dinamis -->
+          </div>
+
+          <!-- Bagian Mini Kuis Interaktif -->
+          <section class="mt-10 pt-8 border-t border-borderWarm" aria-label="Mini Kuis Pemahaman">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#3E6B48] mb-1">Uji Pemahaman</p>
+                <h3 class="font-editorial text-xl font-bold text-ink">Mini Kuis Singkat</h3>
+              </div>
+              <span id="quiz-score-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-stone-100 text-muted self-start sm:self-auto">
+                Belum dijawab
+              </span>
+            </div>
+
+            <div id="reader-quiz-list" class="space-y-6">
+              <!-- Soal kuis diisi dinamis -->
+            </div>
+          </section>
+
+          <!-- Footer Aksi di Bawah Bacaan -->
+          <div class="mt-10 pt-6 border-t border-borderWarm flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-muted text-center sm:text-left">
+              Selesai membaca materi ini? Tandai selesai untuk memperbarui progres &amp; strike harian Anda.
+            </p>
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+              <button
+                id="reader-bottom-complete-btn"
+                type="button"
+                onclick="toggleCurrentModuleComplete()"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer"
+              >
+                Tandai Selesai Dibaca
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFIKASI RINGKAS (TOAST) ==================== -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-ink text-paper px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-message">Status diperbarui.</span>
+  </div>
+
+  <!-- ==================== SCRIPT MODULAR ==================== -->
+  <script src="auth-settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
